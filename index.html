@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cosmos Brands Ltd — Digital Marketing Agency</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --purple: #7C3AED;
+  --purple-light: #EDE9FE;
+  --purple-mid: #5B21B6;
+  --purple-pale: #F5F3FF;
+  --white: #FFFFFF;
+  --off-white: #F8F8F6;
+  --grey-100: #F1F0EE;
+  --grey-200: #E5E4E0;
+  --grey-300: #D1D0CC;
+  --grey-400: #B0AFAB;
+  --grey-500: #8A8A88;
+  --grey-600: #666664;
+  --grey-700: #444442;
+  --grey-900: #1A1A19;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'DM Sans', sans-serif;
+  --nav-h: 70px;
+  --max-w: 1140px;
+}
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-body); color: var(--grey-900); background: var(--white); font-size: 16px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+
+/* ── PAGES ── */
+.page { display: none; }
+.page.active { display: block; }
+
+/* ── NAV ── */
+header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  height: var(--nav-h);
+  background: rgba(255,255,255,0.97);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--grey-200);
+  display: flex; align-items: center;
+  padding: 0 5%;
+}
+.header-inner {
+  max-width: var(--max-w); margin: 0 auto; width: 100%;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.logo {
+  font-family: var(--font-display); font-size: 24px; font-weight: 600;
+  color: var(--grey-900); text-decoration: none; letter-spacing: 0.03em;
+  cursor: pointer;
+}
+.logo span { color: var(--purple); }
+nav { display: flex; align-items: center; gap: 2.5rem; }
+nav a {
+  font-size: 14px; font-weight: 400; color: var(--grey-700);
+  text-decoration: none; letter-spacing: 0.02em;
+  padding-bottom: 2px; border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+  cursor: pointer;
+}
+nav a:hover, nav a.active { color: var(--purple); border-bottom-color: var(--purple); }
+.nav-cta {
+  background: var(--purple); color: var(--white) !important;
+  padding: 10px 22px; border-radius: 4px; font-size: 14px; font-weight: 500;
+  border-bottom: none !important; transition: background 0.2s !important;
+  white-space: nowrap;
+}
+.nav-cta:hover { background: var(--purple-mid) !important; }
+
+/* Hamburger */
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+.hamburger span { display: block; width: 24px; height: 2px; background: var(--grey-900); border-radius: 2px; transition: all 0.25s; }
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.mobile-menu {
+  display: none; position: fixed; top: var(--nav-h); left: 0; right: 0; bottom: 0;
+  background: var(--white); z-index: 190; flex-direction: column;
+  padding: 2rem 5%; gap: 0; overflow-y: auto;
+  border-top: 1px solid var(--grey-200);
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  font-size: 18px; font-weight: 400; color: var(--grey-700);
+  padding: 1rem 0; border-bottom: 1px solid var(--grey-100);
+  text-decoration: none; cursor: pointer;
+}
+.mobile-menu a:hover { color: var(--purple); }
+.mobile-menu .nav-cta {
+  margin-top: 1.5rem; display: inline-block; text-align: center;
+  padding: 14px 32px; border-radius: 4px; border-bottom: none !important;
+  font-size: 16px;
+}
+
+/* ── LAYOUT UTILS ── */
+.page-wrap { padding-top: var(--nav-h); }
+.section { padding: 6rem 5%; }
+.section-inner { max-width: var(--max-w); margin: 0 auto; }
+.section-tag { font-size: 11px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--purple); margin-bottom: 0.75rem; }
+.section-title { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 600; color: var(--grey-900); line-height: 1.1; margin-bottom: 1rem; }
+.section-sub { font-size: 16px; color: var(--grey-500); line-height: 1.85; font-weight: 300; max-width: 540px; }
+.divider { width: 40px; height: 3px; background: var(--purple); border-radius: 2px; margin: 1rem 0 2rem; }
+.bg-off { background: var(--off-white); }
+.bg-dark { background: var(--grey-900); }
+
+/* ── BUTTONS ── */
+.btn { display: inline-block; text-decoration: none; border-radius: 4px; font-family: var(--font-body); font-weight: 500; cursor: pointer; transition: all 0.2s; }
+.btn-primary { background: var(--purple); color: var(--white); padding: 14px 32px; font-size: 15px; }
+.btn-primary:hover { background: var(--purple-mid); }
+.btn-outline { border: 1.5px solid var(--grey-900); color: var(--grey-900); padding: 13px 30px; font-size: 15px; }
+.btn-outline:hover { border-color: var(--purple); color: var(--purple); }
+.btn-ghost { color: var(--grey-700); font-size: 15px; text-decoration: none; border-bottom: 1px solid var(--grey-300); padding-bottom: 2px; transition: color 0.2s, border-color 0.2s; cursor: pointer; }
+.btn-ghost:hover { color: var(--purple); border-color: var(--purple); }
+
+/* ══════════════════════════════════════════
+   HOME PAGE
+══════════════════════════════════════════ */
+
+/* Hero */
+.hero {
+  min-height: calc(100vh - var(--nav-h));
+  display: flex; align-items: center;
+  padding: 4rem 5% 5rem;
+  position: relative; overflow: hidden;
+  background: var(--white);
+}
+.hero::after {
+  content: '';
+  position: absolute; top: -20%; right: -10%;
+  width: 55vw; max-width: 700px; height: 55vw; max-height: 700px;
+  background: radial-gradient(circle, #F0EAFF 0%, transparent 65%);
+  pointer-events: none;
+}
+.hero-inner { max-width: var(--max-w); margin: 0 auto; width: 100%; display: grid; grid-template-columns: 55% 1fr; gap: 4rem; align-items: center; position: relative; z-index: 1; }
+.hero-eyebrow { font-size: 12px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--purple); margin-bottom: 1.25rem; }
+.hero-title { font-family: var(--font-display); font-size: clamp(3rem, 5.5vw, 5rem); font-weight: 600; line-height: 1.05; color: var(--grey-900); margin-bottom: 1.5rem; }
+.hero-title em { font-style: italic; color: var(--purple); }
+.hero-desc { font-size: 17px; color: var(--grey-500); line-height: 1.85; font-weight: 300; margin-bottom: 2.5rem; max-width: 480px; }
+.hero-actions { display: flex; gap: 1.25rem; align-items: center; flex-wrap: wrap; }
+.hero-stats { display: flex; flex-direction: column; gap: 1.25rem; }
+.stat-box { background: var(--off-white); border: 1px solid var(--grey-200); border-radius: 10px; padding: 1.75rem 2rem; }
+.stat-box.dark { background: var(--grey-900); border-color: var(--grey-900); }
+.stat-num { font-family: var(--font-display); font-size: 3.5rem; font-weight: 700; line-height: 1; color: var(--grey-900); }
+.stat-box.dark .stat-num { color: var(--white); }
+.stat-label { font-size: 13px; color: var(--grey-500); margin-top: 6px; }
+.stat-box.dark .stat-label { color: rgba(255,255,255,0.55); }
+.stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+
+/* Services strip on home */
+.services-strip { padding: 5rem 5%; background: var(--off-white); }
+.services-strip .section-inner { display: grid; grid-template-columns: 1fr 3fr; gap: 4rem; align-items: start; }
+.strip-intro .section-title { font-size: clamp(1.6rem, 2.5vw, 2.2rem); }
+.strip-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.strip-card { background: var(--white); border: 1px solid var(--grey-200); border-radius: 8px; padding: 1.75rem; transition: box-shadow 0.2s, border-color 0.2s; cursor: pointer; }
+.strip-card:hover { border-color: var(--purple); box-shadow: 0 4px 20px rgba(124,58,237,0.1); }
+.strip-icon { width: 42px; height: 42px; background: var(--purple-light); border-radius: 6px; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; }
+.strip-icon svg { width: 20px; height: 20px; stroke: var(--purple); fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.strip-card h3 { font-size: 15px; font-weight: 500; color: var(--grey-900); margin-bottom: 0.5rem; }
+.strip-card p { font-size: 13px; color: var(--grey-500); line-height: 1.7; font-weight: 300; }
+
+/* Why us */
+.why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+.why-list { display: flex; flex-direction: column; gap: 2rem; }
+.why-item { display: flex; gap: 1.25rem; align-items: flex-start; }
+.why-num { font-family: var(--font-display); font-size: 2.5rem; font-weight: 700; color: var(--grey-200); line-height: 1; flex-shrink: 0; width: 48px; }
+.why-text h4 { font-size: 16px; font-weight: 500; color: var(--grey-900); margin-bottom: 4px; }
+.why-text p { font-size: 14px; color: var(--grey-500); line-height: 1.75; font-weight: 300; }
+.why-visual { background: var(--grey-900); border-radius: 12px; padding: 3rem; }
+.why-visual-title { font-family: var(--font-display); font-size: 1.6rem; font-weight: 600; color: var(--white); margin-bottom: 2rem; line-height: 1.3; }
+.metric-list { display: flex; flex-direction: column; gap: 1.25rem; }
+.metric-item { display: flex; justify-content: space-between; align-items: center; padding-bottom: 1.25rem; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.metric-item:last-child { border-bottom: none; padding-bottom: 0; }
+.metric-label { font-size: 13px; color: rgba(255,255,255,0.5); }
+.metric-val { font-family: var(--font-display); font-size: 1.8rem; font-weight: 600; color: var(--white); }
+.metric-val span { font-size: 13px; font-family: var(--font-body); color: #A78BFA; margin-left: 6px; }
+
+/* Testimonials on home */
+.reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+.review-card { background: var(--white); border: 1px solid var(--grey-200); border-radius: 10px; padding: 2rem; }
+.bg-off .review-card { background: var(--white); }
+.stars { color: var(--purple); font-size: 15px; letter-spacing: 3px; margin-bottom: 1rem; }
+.review-card blockquote { font-size: 14px; color: var(--grey-700); line-height: 1.85; font-style: italic; font-weight: 300; margin-bottom: 1.5rem; }
+.reviewer { display: flex; align-items: center; gap: 0.75rem; }
+.reviewer-av { width: 38px; height: 38px; border-radius: 50%; background: var(--purple-light); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 500; color: var(--purple); flex-shrink: 0; }
+.reviewer-name { font-size: 14px; font-weight: 500; color: var(--grey-900); }
+.reviewer-role { font-size: 12px; color: var(--grey-500); }
+
+/* CTA banner */
+.cta-banner { background: var(--purple); padding: 5rem 5%; text-align: center; }
+.cta-banner h2 { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3rem); font-weight: 600; color: var(--white); margin-bottom: 1rem; }
+.cta-banner p { font-size: 17px; color: rgba(255,255,255,0.7); margin-bottom: 2.5rem; font-weight: 300; }
+.cta-banner .btn-outline { border-color: rgba(255,255,255,0.5); color: var(--white); }
+.cta-banner .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,0.1); }
+
+/* ══════════════════════════════════════════
+   ABOUT PAGE
+══════════════════════════════════════════ */
+.about-hero { background: var(--off-white); padding: 5rem 5% 4rem; }
+.about-hero-inner { max-width: var(--max-w); margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+.about-hero-text p { font-size: 16px; color: var(--grey-600); line-height: 1.9; font-weight: 300; margin-bottom: 1.2rem; }
+.about-visual { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.about-stat { background: var(--white); border: 1px solid var(--grey-200); border-radius: 8px; padding: 1.5rem; text-align: center; }
+.about-stat .n { font-family: var(--font-display); font-size: 2.5rem; font-weight: 700; color: var(--purple); line-height: 1; }
+.about-stat .l { font-size: 12px; color: var(--grey-500); margin-top: 4px; }
+.values-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+.value-card { padding: 2rem; border-left: 3px solid var(--purple); background: var(--off-white); border-radius: 0 8px 8px 0; }
+.value-card h4 { font-size: 16px; font-weight: 500; color: var(--grey-900); margin-bottom: 0.5rem; }
+.value-card p { font-size: 14px; color: var(--grey-500); line-height: 1.75; font-weight: 300; }
+.team-note { max-width: 680px; }
+.team-note p { font-size: 16px; color: var(--grey-600); line-height: 1.9; font-weight: 300; margin-bottom: 1rem; }
+
+/* ══════════════════════════════════════════
+   SERVICES PAGE
+══════════════════════════════════════════ */
+.services-hero { background: var(--grey-900); padding: 5rem 5%; }
+.services-hero .section-tag { color: #A78BFA; }
+.services-hero .section-title { color: var(--white); }
+.services-hero .section-sub { color: rgba(255,255,255,0.5); }
+.services-full-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.svc-card { background: var(--white); border: 1px solid var(--grey-200); border-radius: 10px; padding: 2.5rem; transition: border-color 0.2s, box-shadow 0.2s; }
+.svc-card:hover { border-color: var(--purple); box-shadow: 0 6px 30px rgba(124,58,237,0.1); }
+.svc-icon { width: 48px; height: 48px; background: var(--purple-light); border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; }
+.svc-icon svg { width: 22px; height: 22px; stroke: var(--purple); fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.svc-card h3 { font-size: 18px; font-weight: 500; color: var(--grey-900); margin-bottom: 0.75rem; }
+.svc-card p { font-size: 14px; color: var(--grey-500); line-height: 1.8; font-weight: 300; }
+.process-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; position: relative; }
+.process-steps::before { content: ''; position: absolute; top: 23px; left: 12%; right: 12%; height: 1px; background: var(--grey-200); }
+.p-step { text-align: center; position: relative; }
+.p-num { width: 48px; height: 48px; border-radius: 50%; background: var(--purple); color: var(--white); font-family: var(--font-display); font-size: 20px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.25rem; position: relative; z-index: 1; }
+.p-step h4 { font-size: 15px; font-weight: 500; color: var(--grey-900); margin-bottom: 0.5rem; }
+.p-step p { font-size: 13px; color: var(--grey-500); line-height: 1.7; font-weight: 300; }
+
+/* ══════════════════════════════════════════
+   CONTACT PAGE
+══════════════════════════════════════════ */
+.contact-hero { background: var(--off-white); padding: 4rem 5%; }
+.contact-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 5rem; align-items: start; }
+.contact-info { display: flex; flex-direction: column; gap: 2.5rem; }
+.contact-detail label { font-size: 11px; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--purple); display: block; margin-bottom: 4px; }
+.contact-detail p { font-size: 15px; color: var(--grey-700); line-height: 1.7; }
+.contact-form { display: flex; flex-direction: column; gap: 1.25rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-group label { font-size: 13px; font-weight: 500; color: var(--grey-700); }
+.form-group input,
+.form-group textarea,
+.form-group select {
+  border: 1px solid var(--grey-300); border-radius: 4px;
+  padding: 12px 14px; font-family: var(--font-body); font-size: 14px;
+  color: var(--grey-900); background: var(--white); outline: none;
+  transition: border-color 0.2s; resize: vertical; appearance: none;
+}
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus { border-color: var(--purple); }
+.form-group textarea { min-height: 130px; }
+.form-submit {
+  background: var(--purple); color: var(--white); border: none; border-radius: 4px;
+  padding: 14px 36px; font-family: var(--font-body); font-size: 15px;
+  font-weight: 500; cursor: pointer; transition: background 0.2s; align-self: flex-start;
+}
+.form-submit:hover { background: var(--purple-mid); }
+.form-success { display: none; padding: 1.25rem 1.5rem; background: var(--purple-pale); border: 1px solid #DDD6FE; border-radius: 6px; font-size: 14px; color: var(--purple-mid); margin-top: 0.5rem; }
+
+/* ══════════════════════════════════════════
+   FOOTER
+══════════════════════════════════════════ */
+footer { background: var(--grey-900); padding: 3.5rem 5% 2.5rem; }
+.footer-inner { max-width: var(--max-w); margin: 0 auto; }
+.footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; padding-bottom: 2.5rem; border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 2rem; }
+.footer-brand .logo { font-size: 20px; display: block; margin-bottom: 0.75rem; }
+.footer-brand p { font-size: 13px; color: rgba(255,255,255,0.4); line-height: 1.7; max-width: 260px; }
+.footer-col h5 { font-size: 11px; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 1rem; }
+.footer-col a { display: block; font-size: 13px; color: rgba(255,255,255,0.55); text-decoration: none; margin-bottom: 0.6rem; cursor: pointer; transition: color 0.2s; }
+.footer-col a:hover { color: var(--white); }
+.footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
+.footer-copy { font-size: 12px; color: rgba(255,255,255,0.25); }
+.footer-reg { font-size: 11px; color: rgba(255,255,255,0.2); }
+
+/* ══════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .hero-inner { grid-template-columns: 1fr; gap: 3rem; }
+  .hero-stats { flex-direction: row; }
+  .stat-row { display: grid; grid-template-columns: 1fr 1fr; }
+  .hero-stats { display: grid; grid-template-columns: 2fr 3fr; gap: 1rem; }
+  .services-strip .section-inner { grid-template-columns: 1fr; gap: 2rem; }
+  .strip-grid { grid-template-columns: repeat(2, 1fr); }
+  .why-grid { grid-template-columns: 1fr; }
+  .reviews-grid { grid-template-columns: repeat(2, 1fr); }
+  .about-hero-inner { grid-template-columns: 1fr; }
+  .services-full-grid { grid-template-columns: repeat(2, 1fr); }
+  .process-steps { grid-template-columns: repeat(2, 1fr); }
+  .process-steps::before { display: none; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 768px) {
+  :root { --nav-h: 62px; }
+  nav { display: none; }
+  .hamburger { display: flex; }
+  .hero { padding: 3rem 5% 4rem; }
+  .hero-title { font-size: 2.8rem; }
+  .hero-stats { grid-template-columns: 1fr; }
+  .stat-row { grid-template-columns: 1fr 1fr; }
+  .stat-box { padding: 1.25rem 1.5rem; }
+  .stat-num { font-size: 2.5rem; }
+  .strip-grid { grid-template-columns: 1fr; }
+  .reviews-grid { grid-template-columns: 1fr; }
+  .values-grid { grid-template-columns: 1fr; }
+  .services-full-grid { grid-template-columns: 1fr; }
+  .process-steps { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; }
+  .about-visual { grid-template-columns: 1fr 1fr; }
+  .section { padding: 4rem 5%; }
+}
+
+@media (max-width: 480px) {
+  .hero-title { font-size: 2.2rem; }
+  .hero-actions { flex-direction: column; align-items: flex-start; }
+  .stat-row { grid-template-columns: 1fr; }
+  .about-visual { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══ -->
+<header>
+  <div class="header-inner">
+    <a class="logo" onclick="showPage('home')">Cosmos <span>Brands</span></a>
+    <nav id="main-nav">
+      <a onclick="showPage('home')" id="nav-home" class="active">Home</a>
+      <a onclick="showPage('about')" id="nav-about">About</a>
+      <a onclick="showPage('services')" id="nav-services">Services</a>
+      <a onclick="showPage('contact')" id="nav-contact">Contact</a>
+      <a onclick="showPage('contact')" class="nav-cta">Get in Touch</a>
+    </nav>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobile-menu">
+  <a onclick="showPage('home'); closeMenu()">Home</a>
+  <a onclick="showPage('about'); closeMenu()">About</a>
+  <a onclick="showPage('services'); closeMenu()">Services</a>
+  <a onclick="showPage('contact'); closeMenu()">Contact</a>
+  <a onclick="showPage('contact'); closeMenu()" class="nav-cta btn">Get in Touch</a>
+</div>
+
+<!-- ═══════════════════════════════════════
+     HOME PAGE
+════════════════════════════════════════ -->
+<div class="page active" id="page-home">
+<div class="page-wrap">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <p class="hero-eyebrow">Digital Marketing Agency · London, UK</p>
+        <h1 class="hero-title">We grow brands<br>that <em>matter</em></h1>
+        <p class="hero-desc">Cosmos Brands Ltd is a London-based digital marketing agency delivering measurable growth through paid media, social strategy, and creative content.</p>
+        <div class="hero-actions">
+          <a onclick="showPage('contact')" class="btn btn-primary">Start a Project</a>
+          <a onclick="showPage('services')" class="btn-ghost">View Our Services →</a>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-box dark">
+          <div class="stat-num">3×</div>
+          <div class="stat-label">Average ROAS delivered across paid campaigns</div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-box">
+            <div class="stat-num">50+</div>
+            <div class="stat-label">Brands scaled</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">98%</div>
+            <div class="stat-label">Client retention rate</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services strip -->
+  <div class="services-strip">
+    <div class="section-inner">
+      <div class="strip-intro">
+        <p class="section-tag">What We Do</p>
+        <h2 class="section-title">Full-service digital marketing</h2>
+        <div class="divider"></div>
+        <p class="section-sub" style="margin-bottom:0">From paid ads to organic growth — every channel covered.</p>
+        <br>
+        <a onclick="showPage('services')" class="btn btn-outline" style="margin-top:1rem">All Services →</a>
+      </div>
+      <div class="strip-grid">
+        <div class="strip-card" onclick="showPage('services')">
+          <div class="strip-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+          <h3>Facebook & Instagram Ads</h3>
+          <p>Full-funnel Meta campaigns built for maximum return on ad spend.</p>
+        </div>
+        <div class="strip-card" onclick="showPage('services')">
+          <div class="strip-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"/></svg></div>
+          <h3>Instagram Account Growth</h3>
+          <p>Organic strategy and content planning to build genuine audiences.</p>
+        </div>
+        <div class="strip-card" onclick="showPage('services')">
+          <div class="strip-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div>
+          <h3>Google Ads (PPC)</h3>
+          <p>Search and Shopping campaigns that capture high-intent buyers.</p>
+        </div>
+        <div class="strip-card" onclick="showPage('services')">
+          <div class="strip-icon"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+          <h3>SEO & Organic Growth</h3>
+          <p>Technical and content SEO to drive sustainable traffic growth.</p>
+        </div>
+        <div class="strip-card" onclick="showPage('services')">
+          <div class="strip-icon"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
+          <h3>Content Marketing</h3>
+          <p>Blog posts, social copy, and email content that converts.</p>
+        </div>
+        <div class="strip-card" onclick="showPage('services')">
+          <div class="strip-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          <h3>Email Marketing</h3>
+          <p>Automated sequences and campaigns that nurture and retain customers.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Why us -->
+  <section class="section">
+    <div class="section-inner">
+      <div class="why-grid">
+        <div>
+          <p class="section-tag">Why Cosmos Brands</p>
+          <h2 class="section-title">Results-driven marketing with full transparency</h2>
+          <div class="divider"></div>
+          <div class="why-list">
+            <div class="why-item">
+              <div class="why-num">01</div>
+              <div class="why-text">
+                <h4>Data-Led Strategy</h4>
+                <p>Every decision is backed by data. We track performance obsessively and optimise continuously to improve your return.</p>
+              </div>
+            </div>
+            <div class="why-item">
+              <div class="why-num">02</div>
+              <div class="why-text">
+                <h4>Transparent Reporting</h4>
+                <p>No black boxes. You'll always know exactly where your budget goes with clear dashboards and regular check-ins.</p>
+              </div>
+            </div>
+            <div class="why-item">
+              <div class="why-num">03</div>
+              <div class="why-text">
+                <h4>Long-Term Growth Focus</h4>
+                <p>We build sustainable strategies designed to compound over time — not just short-term spikes.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="why-visual">
+          <div class="why-visual-title">Typical client results within 90 days</div>
+          <div class="metric-list">
+            <div class="metric-item">
+              <span class="metric-label">Return on Ad Spend</span>
+              <span class="metric-val">3.2× <span>avg ROAS</span></span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-label">Organic reach growth</span>
+              <span class="metric-val">+140% <span>avg lift</span></span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-label">Cost per acquisition</span>
+              <span class="metric-val">−38% <span>avg reduction</span></span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-label">Email open rate</span>
+              <span class="metric-val">34% <span>avg rate</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section bg-off">
+    <div class="section-inner">
+      <p class="section-tag">Client Reviews</p>
+      <h2 class="section-title">What our clients say</h2>
+      <div class="divider"></div>
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <blockquote>"Cosmos Brands transformed our Facebook ad performance within weeks. ROAS went from 1.2× to over 4× in the first two months. Exceptional work."</blockquote>
+          <div class="reviewer">
+            <div class="reviewer-av">JM</div>
+            <div><div class="reviewer-name">James M.</div><div class="reviewer-role">Founder, E-commerce Brand</div></div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <blockquote>"Professional, transparent, and genuinely invested in our growth. Our Instagram went from 2k to 18k followers in six months with a real strategy behind it."</blockquote>
+          <div class="reviewer">
+            <div class="reviewer-av">SK</div>
+            <div><div class="reviewer-name">Sarah K.</div><div class="reviewer-role">Marketing Director, Fashion Label</div></div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <blockquote>"Unlike other agencies, Cosmos Brands explains what they're doing and why. The reporting is clear, the results speak for themselves."</blockquote>
+          <div class="reviewer">
+            <div class="reviewer-av">TR</div>
+            <div><div class="reviewer-name">Tom R.</div><div class="reviewer-role">CEO, Professional Services Firm</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA banner -->
+  <div class="cta-banner">
+    <h2>Ready to grow your brand?</h2>
+    <p>Let's talk about what's possible for your business.</p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+      <a onclick="showPage('contact')" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,0.5)">Get in Touch</a>
+      <a onclick="showPage('services')" class="btn" style="background:rgba(255,255,255,0.15);color:#fff;padding:14px 32px;border-radius:4px;">View Services</a>
+    </div>
+  </div>
+
+</div>
+</div><!-- /page-home -->
+
+
+<!-- ═══════════════════════════════════════
+     ABOUT PAGE
+════════════════════════════════════════ -->
+<div class="page" id="page-about">
+<div class="page-wrap">
+
+  <section class="about-hero">
+    <div class="section-inner">
+      <p class="section-tag">About Us</p>
+      <h1 class="section-title">A boutique agency<br>with enterprise results</h1>
+      <div class="divider"></div>
+      <div class="about-hero-inner">
+        <div class="about-hero-text">
+          <p>Cosmos Brands Ltd is a UK-registered digital marketing agency based in London. We work with businesses across sectors — from early-stage startups to established brands — helping them grow their presence, reach new audiences, and drive measurable revenue through digital channels.</p>
+          <p>We combine strategic thinking with hands-on execution. Every campaign we build is grounded in data, shaped by creative thinking, and measured against results that matter to your business.</p>
+          <p>Our approach is straightforward: understand your goals, build a strategy around them, execute with precision, and report on everything transparently.</p>
+          <a onclick="showPage('contact')" class="btn btn-primary" style="margin-top:1rem">Work with Us</a>
+        </div>
+        <div class="about-visual">
+          <div class="about-stat"><div class="n">50+</div><div class="l">Brands worked with</div></div>
+          <div class="about-stat"><div class="n">3×</div><div class="l">Average ROAS</div></div>
+          <div class="about-stat"><div class="n">98%</div><div class="l">Client retention</div></div>
+          <div class="about-stat"><div class="n">6+</div><div class="l">Years experience</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-inner">
+      <p class="section-tag">Our Values</p>
+      <h2 class="section-title">What drives us</h2>
+      <div class="divider"></div>
+      <div class="values-grid">
+        <div class="value-card">
+          <h4>Data-Led Decisions</h4>
+          <p>Every campaign is built on insight. We track what matters and optimise continuously to maximise your return on investment.</p>
+        </div>
+        <div class="value-card">
+          <h4>Transparent Reporting</h4>
+          <p>You'll always know exactly where your budget goes. Clear dashboards, regular check-ins, and no hidden fees — ever.</p>
+        </div>
+        <div class="value-card">
+          <h4>Long-Term Partnerships</h4>
+          <p>We don't chase short wins. We build sustainable growth strategies designed to compound over time and create lasting value.</p>
+        </div>
+        <div class="value-card">
+          <h4>Honest Communication</h4>
+          <p>We tell you what's working and what isn't. No spin, no over-promising — just honest guidance and professional expertise.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-off">
+    <div class="section-inner">
+      <p class="section-tag">Our Approach</p>
+      <h2 class="section-title">How we work with clients</h2>
+      <div class="divider"></div>
+      <div class="team-note">
+        <p>We work as a close extension of your team. Rather than handing you a report once a month and disappearing, we stay involved — adapting strategy as results come in, flagging opportunities early, and making sure your marketing investment keeps improving over time.</p>
+        <p>Whether you're looking for a single campaign or a full-service ongoing retainer, we tailor our involvement to what makes most sense for your business and budget.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-banner">
+    <h2>Let's talk about your brand</h2>
+    <p>Get in touch and we'll respond within one business day.</p>
+    <a onclick="showPage('contact')" class="btn" style="background:rgba(255,255,255,0.15);color:#fff;padding:14px 36px;border-radius:4px;font-size:15px;font-weight:500;">Contact Us</a>
+  </div>
+
+</div>
+</div><!-- /page-about -->
+
+
+<!-- ═══════════════════════════════════════
+     SERVICES PAGE
+════════════════════════════════════════ -->
+<div class="page" id="page-services">
+<div class="page-wrap">
+
+  <section class="services-hero">
+    <div class="section-inner">
+      <p class="section-tag">Our Services</p>
+      <h1 class="section-title">Everything you need<br>to grow online</h1>
+      <div class="divider" style="background:#A78BFA"></div>
+      <p class="section-sub">From paid acquisition to organic growth — end-to-end digital marketing services tailored to your goals and budget.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-inner">
+      <div class="services-full-grid">
+
+        <div class="svc-card">
+          <div class="svc-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+          <h3>Facebook & Instagram Ads</h3>
+          <p>Full-funnel Meta advertising — from audience research and creative strategy to campaign build, launch, and ongoing optimisation. We manage every aspect to deliver maximum ROAS for your budget.</p>
+        </div>
+
+        <div class="svc-card">
+          <div class="svc-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"/></svg></div>
+          <h3>Instagram Account Growth</h3>
+          <p>Organic strategy, content planning, hashtag research, and engagement tactics to build an authentic and loyal following. We grow communities that convert into real customers.</p>
+        </div>
+
+        <div class="svc-card">
+          <div class="svc-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div>
+          <h3>Google Ads (PPC)</h3>
+          <p>Search, Display, and Shopping campaigns on Google targeting high-intent keywords. We structure accounts for efficiency and scale, driving qualified traffic that converts at a lower cost.</p>
+        </div>
+
+        <div class="svc-card">
+          <div class="svc-icon"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+          <h3>SEO & Organic Growth</h3>
+          <p>Technical SEO audits, on-page optimisation, backlink strategy, and content planning to improve your rankings and drive sustainable organic traffic from search engines.</p>
+        </div>
+
+        <div class="svc-card">
+          <div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
+          <h3>Content Marketing</h3>
+          <p>Strategic content creation including blog posts, articles, email newsletters, and social copy — designed to attract, engage, and convert your target audience at every stage of the funnel.</p>
+        </div>
+
+        <div class="svc-card">
+          <div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          <h3>Email Marketing</h3>
+          <p>Automated email sequences, campaign design, list segmentation, and A/B testing to maximise open rates, click-throughs, and customer lifetime value across your entire subscriber base.</p>
+        </div>
+
+        <div class="svc-card">
+          <div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></div>
+          <h3>LinkedIn & B2B Marketing</h3>
+          <p>LinkedIn advertising and organic strategy tailored for B2B brands. We target decision-makers at the right companies with the right message to generate quality leads.</p>
+        </div>
+
+        <div class="svc-card">
+          <div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+          <h3>Brand Strategy & Positioning</h3>
+          <p>Clarify your brand's voice, audience, and messaging. We help businesses define how they show up online — ensuring every marketing channel tells a consistent, compelling story.</p>
+        </div>
+
+        <div class="svc-card">
+          <div class="svc-icon"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="9" height="9" rx="1"/><rect x="13" y="2" width="9" height="9" rx="1"/><rect x="2" y="13" width="9" height="9" rx="1"/><rect x="13" y="13" width="9" height="9" rx="1"/></svg></div>
+          <h3>Marketing Strategy & Consulting</h3>
+          <p>Not sure where to start? We offer standalone strategy sessions to audit your current marketing, identify the highest-leverage opportunities, and build a prioritised roadmap.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- How we work -->
+  <section class="section bg-off">
+    <div class="section-inner">
+      <p class="section-tag">Our Process</p>
+      <h2 class="section-title">From brief to results in four steps</h2>
+      <div class="divider"></div>
+      <div class="process-steps" style="margin-top:3rem">
+        <div class="p-step">
+          <div class="p-num">1</div>
+          <h4>Discovery Call</h4>
+          <p>We learn your business, goals, current marketing setup, and target audience in a focused 30-minute session.</p>
+        </div>
+        <div class="p-step">
+          <div class="p-num">2</div>
+          <h4>Strategy & Proposal</h4>
+          <p>We build a tailored marketing strategy with clear objectives, timelines, and expected outcomes — no fluff.</p>
+        </div>
+        <div class="p-step">
+          <div class="p-num">3</div>
+          <h4>Launch & Execute</h4>
+          <p>Our team builds and launches campaigns, managing every detail from creative assets to audience targeting.</p>
+        </div>
+        <div class="p-step">
+          <div class="p-num">4</div>
+          <h4>Report & Optimise</h4>
+          <p>Regular reporting keeps you informed. We continuously optimise based on data to improve results month on month.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-banner">
+    <h2>Not sure which service you need?</h2>
+    <p>Get in touch and we'll help you figure out the best approach for your goals and budget.</p>
+    <a onclick="showPage('contact')" class="btn" style="background:rgba(255,255,255,0.15);color:#fff;padding:14px 36px;border-radius:4px;font-size:15px;font-weight:500;">Book a Free Call</a>
+  </div>
+
+</div>
+</div><!-- /page-services -->
+
+
+<!-- ═══════════════════════════════════════
+     CONTACT PAGE
+════════════════════════════════════════ -->
+<div class="page" id="page-contact">
+<div class="page-wrap">
+
+  <section class="contact-hero">
+    <div class="section-inner">
+      <p class="section-tag">Get in Touch</p>
+      <h1 class="section-title">Let's grow your brand</h1>
+      <div class="divider"></div>
+      <p class="section-sub">Whether you have a specific project in mind or just want to explore what's possible — fill in the form below and we'll get back to you within one business day.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-inner">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="contact-detail">
+            <label>Email</label>
+            <p>hello@cosmosbrands.co.uk</p>
+          </div>
+          <div class="contact-detail">
+            <label>Based in</label>
+            <p>London, United Kingdom</p>
+          </div>
+          <div class="contact-detail">
+            <label>Registered Company</label>
+            <p>Cosmos Brands Ltd<br>Registered in England &amp; Wales<br>4 Princes Street, Mayfair, London W1B 2LE</p>
+          </div>
+          <div class="contact-detail">
+            <label>Response Time</label>
+            <p>Within one business day</p>
+          </div>
+          <div style="padding:1.5rem;background:var(--purple-pale);border-radius:8px;border:1px solid #DDD6FE;">
+            <p style="font-size:14px;color:var(--purple-mid);line-height:1.7;font-weight:400;">Not sure what you need? Just say hello — we're happy to chat through your situation and suggest the best approach, no obligation.</p>
+          </div>
+        </div>
+        <div>
+          <form class="contact-form" id="contact-form" onsubmit="handleSubmit(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label>First name *</label>
+                <input type="text" placeholder="Jane" required />
+              </div>
+              <div class="form-group">
+                <label>Last name *</label>
+                <input type="text" placeholder="Smith" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Email address *</label>
+              <input type="email" placeholder="jane@yourcompany.com" required />
+            </div>
+            <div class="form-group">
+              <label>Company name</label>
+              <input type="text" placeholder="Your company (optional)" />
+            </div>
+            <div class="form-group">
+              <label>Service of interest</label>
+              <select>
+                <option value="">Select a service...</option>
+                <option>Facebook &amp; Instagram Ads</option>
+                <option>Instagram Account Growth</option>
+                <option>Google Ads (PPC)</option>
+                <option>Content Marketing</option>
+                <option>SEO &amp; Organic Growth</option>
+                <option>Email Marketing</option>
+                <option>LinkedIn &amp; B2B Marketing</option>
+                <option>Brand Strategy &amp; Positioning</option>
+                <option>Full-service retainer</option>
+                <option>Not sure yet — need advice</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Tell us about your project *</label>
+              <textarea placeholder="Brief description of your brand, goals, current marketing situation, and any relevant context..." required></textarea>
+            </div>
+            <button type="submit" class="form-submit">Send Message</button>
+          </form>
+          <div class="form-success" id="form-success">
+            ✓ Message received — we'll be in touch within one business day.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+</div><!-- /page-contact -->
+
+
+<!-- ═══ FOOTER (shared) ═══ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="logo" onclick="showPage('home')" style="color:#fff;">Cosmos <span>Brands</span></a>
+        <p style="margin-top:0.75rem;">A London-based digital marketing agency helping brands grow through paid media, social strategy, and creative content.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <a onclick="showPage('home')">Home</a>
+        <a onclick="showPage('about')">About</a>
+        <a onclick="showPage('contact')">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <a onclick="showPage('services')">Facebook &amp; Instagram Ads</a>
+        <a onclick="showPage('services')">Google Ads</a>
+        <a onclick="showPage('services')">SEO</a>
+        <a onclick="showPage('services')">Email Marketing</a>
+        <a onclick="showPage('services')">Content Marketing</a>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <a>hello@cosmosbrands.co.uk</a>
+        <a>London, United Kingdom</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2025 Cosmos Brands Ltd. All rights reserved.</span>
+      <span class="footer-reg">Registered in England &amp; Wales · 4 Princes Street, Mayfair, London W1B 2LE</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  document.querySelectorAll('nav a, .mobile-menu a').forEach(a => a.classList.remove('active'));
+  const navEl = document.getElementById('nav-' + id);
+  if (navEl) navEl.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleMenu() {
+  const h = document.getElementById('hamburger');
+  const m = document.getElementById('mobile-menu');
+  h.classList.toggle('open');
+  m.classList.toggle('open');
+}
+
+function closeMenu() {
+  document.getElementById('hamburger').classList.remove('open');
+  document.getElementById('mobile-menu').classList.remove('open');
+}
+
+function handleSubmit(e) {
+  e.preventDefault();
+  document.getElementById('contact-form').style.display = 'none';
+  document.getElementById('form-success').style.display = 'block';
+}
+</script>
+</body>
+</html>
